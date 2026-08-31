@@ -147,9 +147,10 @@ CSRF_TRUSTED_ORIGINS = [
   "https://*.up.railway.app", # Dominio de despliegue en Railway
 ]
 
-ALLOWED_HOSTS = [
-  "*",
-]
+# En Railway se define ALLOWED_HOSTS=.up.railway.app como variable de entorno;
+# localmente, al no existir esa variable, acepta cualquier host.
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '*').split(',')
+
 # Agrega esta línea si no está presente para apuntar a la carpeta static en la raíz
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
