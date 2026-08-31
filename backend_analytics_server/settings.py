@@ -27,7 +27,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-efnnim5eid1=9q9ejb&qz_m#$l0*d8!y)f=lzim-dx9_m2zq4h"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = []
 
@@ -137,12 +137,12 @@ STATIC_URL = 'static/'
 CSRF_TRUSTED_ORIGINS = [
   "https://*.app.github.dev", # Solo si utiliza Codespaces
   "https://localhost:8000",
-  "http://127.0.0.1:8000"
+  "http://127.0.0.1:8000",
+  "https://*.up.railway.app",
 ]
 
-ALLOWED_HOSTS = [
-  "*",
-]
+ALLOWED_HOSTS = ['.up.railway.app']
+
 # Agrega esta línea si no está presente para apuntar a la carpeta static en la raíz
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
