@@ -139,7 +139,7 @@ API_URL = 'https://jsonplaceholder.typicode.com/posts'
 
 # backend_analytics_server/settings.py
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 CSRF_TRUSTED_ORIGINS = [
   "https://*.app.github.dev", # Solo si utiliza Codespaces
   "https://localhost:8000",
