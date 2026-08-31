@@ -151,9 +151,11 @@
       <div class="row-span-1 grid gap-6 mb-8 md:grid-cols-12">
         <div class="min-w-0 p-4 bg-white rounded-lg shadow-xs dark:bg-gray-800">
           <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
-            Título del gráfico
+            Posts por autor
           </h4>
           <canvas id="line"></canvas>
+          {{ chart_labels|json_script:"chart-labels" }}
+          {{ chart_data|json_script:"chart-data" }}
         </div>
       </div>
       <!-- END - Gráficos -->
