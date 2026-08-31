@@ -14,7 +14,7 @@ const lineConfig = {
     labels: chartLabels,
     datasets: [
       {
-        label: 'Posts',
+        label: 'Long. promedio de título',
         /**
          * These colors come from Tailwind CSS palette
          * https://tailwindcss.com/docs/customizing-colors/#default-color-palette
