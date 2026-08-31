@@ -13,11 +13,15 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from pathlib import Path
 import os
 import pymysql
+from dotenv import load_dotenv
 
 pymysql.install_as_MySQLdb()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Carga las variables de entorno definidas en .env (no versionado)
+load_dotenv(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
@@ -27,7 +31,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-efnnim5eid1=9q9ejb&qz_m#$l0*d8!y)f=lzim-dx9_m2zq4h"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# En Railway se define DEBUG=False como variable de entorno; localmente,
+# al no existir esa variable, por defecto queda en True.
+DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = []
 
@@ -137,7 +143,8 @@ STATIC_URL = 'static/'
 CSRF_TRUSTED_ORIGINS = [
   "https://*.app.github.dev", # Solo si utiliza Codespaces
   "https://localhost:8000",
-  "http://127.0.0.1:8000"
+  "http://127.0.0.1:8000",
+  "https://*.up.railway.app", # Dominio de despliegue en Railway
 ]
 
 ALLOWED_HOSTS = [
